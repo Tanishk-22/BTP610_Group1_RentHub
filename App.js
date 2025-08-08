@@ -1,20 +1,76 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useContext } from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { AuthProvider, AuthContext } from './context/AuthContext';
+import LoginScreen from './screens/LoginScreen';
+import RegisterScreen from './screens/RegisterScreen';
+import PropertyListScreen from './screens/PropertyListScreen';
+import PropertyDetailScreen from './screens/PropertyDetailScreen';
+import AddPropertyScreen from './screens/AddPropertyScreen';
+import EditPropertyScreen from './screens/EditPropertyScreen';
+import ShortlistScreen from './screens/ShortlistScreen';
+import RequestsScreen from './screens/RequestsScreen';
+import { View, Text, StyleSheet } from 'react-native';
+
+const Stack = createNativeStackNavigator();
+
+function AppNavigator() {
+  const { user, userRole, loading } = useContext(AuthContext);
+
+  if (loading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <Text style={styles.loadingText}>Loading...</Text>
+      </View>
+    );
+  }
+
+  return (
+    <NavigationContainer>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        {!user ? (
+          <>
+            <Stack.Screen name="Login" component={LoginScreen} />
+            <Stack.Screen name="Register" component={RegisterScreen} />
+          </>
+        ) : (
+          <>
+            <Stack.Screen name="PropertyList" component={PropertyListScreen} />
+            <Stack.Screen name="PropertyDetail" component={PropertyDetailScreen} />
+            {userRole === 'landlord' && (
+              <>
+                <Stack.Screen name="AddProperty" component={AddPropertyScreen} />
+                <Stack.Screen name="EditProperty" component={EditPropertyScreen} />
+                <Stack.Screen name="Requests" component={RequestsScreen} />
+              </>
+            )}
+            {userRole === 'tenant' && (
+              <Stack.Screen name="Shortlist" component={ShortlistScreen} />
+            )}
+          </>
+        )}
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <AuthProvider>
+      <AppNavigator />
+    </AuthProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  loadingContainer: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
     justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+  },
+  loadingText: {
+    fontSize: 16,
+    color: '#666',
   },
 });
