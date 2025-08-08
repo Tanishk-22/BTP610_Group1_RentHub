@@ -3,13 +3,13 @@ import { getFirestore } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyB71eNzNZ5SeXSkLO-aWeFLHBabv1jK2U4",
-  authDomain: "group1-renthub-83139.firebaseapp.com",
-  projectId: "group1-renthub-83139",
-  storageBucket: "group1-renthub-83139.firebasestorage.app",
-  messagingSenderId: "88936634438",
-  appId: "1:88936634438:web:d95197edfa687b395d5247",
-  measurementId: "G-L5E9FTW180"
+  apiKey: "Add-Your-Db-Credentials-Here",
+  authDomain: "Add-Your-Db-Credentials-Here",
+  projectId: "Add-Your-Db-Credentials-Here",
+  storageBucket: "Add-Your-Db-Credentials-Here",
+  messagingSenderId: "Add-Your-Db-Credentials-Here",
+  appId: "Add-Your-Db-Credentials-Here",
+  measurementId: "Add-Your-Db-Credentials-Here"
 };
 
 const app = initializeApp(firebaseConfig);
