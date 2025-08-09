@@ -154,16 +154,30 @@ const PropertyListScreen = ({ navigation }) => {
             >
               <Text style={styles.requestsButtonText}>View Requests</Text>
             </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.mapButton}
+              onPress={() => navigation.navigate('Map')}
+            >
+              <Text style={styles.mapButtonText}>View Map</Text>
+            </TouchableOpacity>
           </>
         )}
         
         {userRole === 'tenant' && (
-          <TouchableOpacity
-            style={styles.shortlistButton}
-            onPress={() => navigation.navigate('Shortlist')}
-          >
-            <Text style={styles.shortlistButtonText}>My Shortlist</Text>
-          </TouchableOpacity>
+          <>
+            <TouchableOpacity
+              style={styles.shortlistButton}
+              onPress={() => navigation.navigate('Shortlist')}
+            >
+              <Text style={styles.shortlistButtonText}>My Shortlist</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.mapButton}
+              onPress={() => navigation.navigate('Map')}
+            >
+              <Text style={styles.mapButtonText}>View Map</Text>
+            </TouchableOpacity>
+          </>
         )}
       </View>
     </SafeAreaView>
@@ -234,52 +248,77 @@ const styles = StyleSheet.create({
   },
   footer: {
     flexDirection: 'row',
-    justifyContent: 'center',
-    padding: 15,
+    justifyContent: 'space-around',
+    paddingVertical: 10,
     backgroundColor: '#f8f8f8',
     borderTopWidth: 1,
     borderTopColor: '#D09683',
   },
   addButton: {
     backgroundColor: '#330000',
-    paddingHorizontal: 20,
-    paddingVertical: 15,
-    borderRadius: 8,
     flex: 1,
     alignItems: 'center',
-    marginRight: 10,
+    justifyContent: 'center',
+    paddingVertical: 10,
+    marginHorizontal: 5,
+    borderRadius: 8,
   },
   addButtonText: {
     color: '#fff',
-    fontSize: 16,
-    fontWeight: 'bold',
+    fontSize: 13,
+    fontWeight: '600',
+    marginTop: 4,
+    textAlign: 'center',
   },
   requestsButton: {
     backgroundColor: '#73605B',
-    paddingHorizontal: 20,
-    paddingVertical: 15,
-    borderRadius: 8,
     flex: 1,
     alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+    marginHorizontal: 5,
+    borderRadius: 8,
   },
   requestsButtonText: {
     color: '#fff',
-    fontSize: 16,
-    fontWeight: 'bold',
+    fontSize: 13,
+    fontWeight: '600',
+    marginTop: 4,
+    textAlign: 'center',
   },
   shortlistButton: {
     backgroundColor: '#D09683',
-    paddingHorizontal: 30,
-    paddingVertical: 15,
-    borderRadius: 8,
     flex: 1,
     alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+    marginHorizontal: 5,
+    borderRadius: 8,
   },
   shortlistButtonText: {
     color: '#fff',
-    fontSize: 16,
-    fontWeight: 'bold',
+    fontSize: 13,
+    fontWeight: '600',
+    marginTop: 4,
+    textAlign: 'center',
+  },
+  mapButton: {
+    backgroundColor: '#330000',
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+    marginHorizontal: 5,
+    borderRadius: 8,
+  },
+  mapButtonText: {
+    color: '#fff',
+    fontSize: 13,
+    fontWeight: '600',
+    marginTop: 4,
+    textAlign: 'center',
   },
 });
+
 
 export default PropertyListScreen;

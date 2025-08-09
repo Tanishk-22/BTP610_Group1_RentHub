@@ -10,6 +10,7 @@ import AddPropertyScreen from './screens/AddPropertyScreen';
 import EditPropertyScreen from './screens/EditPropertyScreen';
 import ShortlistScreen from './screens/ShortlistScreen';
 import RequestsScreen from './screens/RequestsScreen';
+import MapScreen from './screens/MapScreen';
 import { View, Text, StyleSheet } from 'react-native';
 
 const Stack = createNativeStackNavigator();
@@ -42,10 +43,14 @@ function AppNavigator() {
                 <Stack.Screen name="AddProperty" component={AddPropertyScreen} />
                 <Stack.Screen name="EditProperty" component={EditPropertyScreen} />
                 <Stack.Screen name="Requests" component={RequestsScreen} />
+                <Stack.Screen name="Map" component={MapScreen} />
               </>
             )}
             {userRole === 'tenant' && (
-              <Stack.Screen name="Shortlist" component={ShortlistScreen} />
+              <>
+                <Stack.Screen name="Shortlist" component={ShortlistScreen} />
+                <Stack.Screen name="Map" component={MapScreen} />
+              </>
             )}
           </>
         )}

@@ -328,6 +328,14 @@ const PropertyDetailScreen = ({ route, navigation }) => {
 
           {/* Action Buttons */}
           <View style={styles.actionContainer}>
+            {/* View on Map Button */}
+            <TouchableOpacity
+              style={[styles.actionButton, styles.mapButton]}
+              onPress={() => navigation.navigate('Map', { property: property })}
+            >
+              <Text style={styles.actionButtonText}>📍 View on Map</Text>
+            </TouchableOpacity>
+
             {userRole === 'tenant' && property.isListed && (
               <>
                 <TouchableOpacity
@@ -595,6 +603,9 @@ const styles = StyleSheet.create({
     },
     delistButton: {
       backgroundColor: '#73605B',
+    },
+    mapButton: {
+      backgroundColor: '#D09683',
     },
     actionButtonText: {
       fontSize: 16,
